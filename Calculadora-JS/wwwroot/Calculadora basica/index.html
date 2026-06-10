@@ -1,0 +1,45 @@
+
+function calcular() {
+    // 1. Obter os valores introduzidos nos inputs
+    const num1 = parseFloat(document.getElementById('num1').value);
+    const num2 = parseFloat(document.getElementById('num2').value);
+    const operacao = document.getElementById('operacao').value;
+    const elementoResultado = document.getElementById('resultado');
+
+    // 2. Validar se os campos não estão vazios
+    if (isNaN(num1) || isNaN(num2)) {
+        elementoResultado.innerText = "Por favor, digite os dois números.";
+        elementoResultado.style.color = "red";
+        return;
+    }
+
+    let resultado = 0;
+
+    // 3. Estrutura condicional para verificar qual operação foi selecionada
+    switch (operacao) {
+        case 'soma':
+            resultado = num1 + num2;
+            break;
+        case 'subtracao':
+            resultado = num1 - num2;
+            break;
+        case 'multiplicacao':
+            resultado = num1 * num2;
+            break;
+        case 'divisao':
+            if (num2 === 0) {
+                elementoResultado.innerText = "Erro: Divisão por zero!";
+                elementoResultado.style.color = "red";
+                return;
+            }
+            resultado = num1 / num2;
+            break;
+        default:
+            resultado = "Operação inválida";
+    }
+
+    // 4. Apresentar o resultado no ecrã
+    elementoResultado.innerText = resultado;
+    elementoResultado.style.color = "green"; // Restaura a cor verde padrão
+}
+

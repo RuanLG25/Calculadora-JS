@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Calculadora";
+}
+
+<div class="calculator-container">
+    <h2>Calculadora</h2>
+    
+    <div class="form-group">
+        <input type="number" id="num1" placeholder="Digite o primeiro número" />
+    </div>
+    
+    <div class="form-group">
+        <select id="operacao">
+            <option value="soma">Somar (+)</option>
+            <option value="subtracao">Subtrair (-)</option>
+            <option value="multiplicacao">Multiplicar (*)</option>
+            <option value="divisao">Dividir (/)</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <input type="number" id="num2" placeholder="Digite o segundo número" />
+    </div>
+    
+    <button id="btnCalcular" onclick="calcular()">Calcular</button>
+    
+    <div class="resultado-container">
+        <span>Resultado: </span><strong id="resultado">0</strong>
+    </div>
+</div>
